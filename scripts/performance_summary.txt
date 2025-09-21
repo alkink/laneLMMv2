@@ -1,0 +1,35 @@
+LaneLM++ Performance Summary
+==================================================
+
+Generated: 2025-09-21 22:33:09
+Model: simple_best_model.pth
+Parameters: 8,712,872
+Device: cuda
+
+Performance Metrics:
+------------------------------
+F1 Score: 0.000 ± 0.000
+Precision: 0.000 ± 0.000
+Recall: 0.000 ± 0.000
+Avg IoU: 0.000 ± 0.000
+
+Test Statistics:
+------------------------------
+Test Images: 1
+Total GT Lanes: 3
+Total Pred Lanes: 1
+Avg GT Lanes per Image: 3.0
+Avg Pred Lanes per Image: 1.0
+
+Model Configuration:
+------------------------------
+NBINS: 100
+MAX_LENGTH: 30
+DECODER_LAYERS: 4
+
+Notes:
+------------------------------
+• Metrics calculated using distance-based IoU with 5% threshold
+• Lane matching performed with IoU threshold of 0.3
+• Model predictions decoded using built-in tokenizer
+• Limited test set due to model training stage

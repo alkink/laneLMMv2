@@ -1,0 +1,1 @@
+2025-09-21 20:44:42 - test - ERROR - Model test failed: Expected input batch_size (180) to match target batch_size (164).

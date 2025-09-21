@@ -1,0 +1,117 @@
+# LLAMAS Dataset Configuration for LaneLM++
+
+# Dataset Information
+dataset:
+  name: "LLAMAS"
+  description: "Lane marking annotations in semantic maps"
+  image_size: [1920, 1080]  # [width, height]
+  num_training_images: 100000
+  num_test_images: 10000
+  max_lanes: 6
+  max_length: 56  # Maximum sequence length for tokenization
+
+# Data Paths
+data_root: "./LLAMAS"
+list_dir: "./LLAMAS/lists"
+image_dir: "./LLAMAS/images"
+label_dir: "./LLAMAS/labels"
+
+# Split Information
+splits:
+  train:
+    list_file: "train.txt"
+    num_samples: 100000
+  val:
+    list_file: "val.txt"
+    num_samples: 10000
+  test:
+    list_file: "test.txt"
+    num_samples: 10000
+
+# Model Configuration
+model:
+  encoder:
+    name: "dla34"
+    pretrained: true
+    frozen: true
+    output_dim: 256
+
+  decoder:
+    layers: 8  # More layers for complex scenes
+    dim: 256
+    heads: 8
+    ffn_dim: 2048
+    dropout: 0.1
+    cross_attention_layers: [1, 3, 5, 7]
+
+  tokenizer:
+    nbins: 1200  # More bins for higher resolution
+    max_length: 56
+    max_lanes: 6
+    coord_scale: 1.0
+
+# Training Configuration
+training:
+  batch_size: 8  # Smaller batch size for larger images
+  num_workers: 4
+  epochs: 120  # More epochs for larger dataset
+  learning_rate: 8e-5  # Slightly lower learning rate
+  weight_decay: 1e-4
+  warmup_epochs: 10  # More warmup for larger dataset
+  mixed_prompt_prob: 0.6  # More prompting for complex scenes
+  kp_prompt_distribution: [0.3, 0.4, 0.3]  # Balanced distribution
+
+# Loss Weights
+loss:
+  ce_weight: 1.0
+  lane_iou_weight: 0.6  # More topology focus for complex scenes
+  row_consistency_weight: 0.4
+  prompt_consistency_weight: 0.3
+
+# Data Augmentation
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    brightness_contrast: 0.4
+    random_gamma: 0.3
+    color_jitter: 0.4
+    blur_prob: 0.3
+
+  val:
+    resize_only: true
+
+# Hallucination Removal v2
+hr_v2:
+  enabled: true
+  slope_threshold: 0.4  # Higher threshold for complex scenes
+  derivative_threshold: 0.15
+  hidden_dim: 256  # Larger hidden dimension
+
+# Inference Configuration
+inference:
+  use_kv_cache: true
+  use_level_cache: true
+  uncertainty_threshold: 0.25
+  temperature: 1.0
+  top_k: null
+
+# Evaluation Metrics
+evaluation:
+  iou_threshold: 0.5
+  pixel_threshold: 20
+  save_predictions: true
+  save_visualizations: false
+  detailed_metrics: true
+
+# Logging
+logging:
+  log_dir: "./logs"
+  save_interval: 15  # Save more frequently for longer training
+  eval_interval: 5
+  tensorboard: true
+
+# Hardware
+hardware:
+  gpu_id: 0
+  mixed_precision: true  # Enable mixed precision for efficiency
+  seed: 42

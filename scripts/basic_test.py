@@ -1,0 +1,55 @@
+"""
+Test script to verify basic LaneLM++ functionality
+"""
+
+import torch
+import sys
+import os
+
+# Add project root to path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from configs.config import Config
+    from models.lanelmpp_model import LaneLMPP
+    print("Config loaded successfully")
+    print("Model imported successfully")
+
+    # Test configuration
+    config = Config()
+    config.DECODER_LAYERS = 2
+    config.NBINS = 100
+    config.MAX_LENGTH = 10
+
+    # Test model initialization
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    print(f"Using device: {device}")
+
+    model = LaneLMPP(config)
+    model = model.to(device)
+    print("Model initialized successfully")
+
+    # Test inference only
+    batch_size = 1
+    img_height, img_width = 590, 1640
+    images = torch.randn(batch_size, 3, img_height, img_width, device=device)
+
+    # Inference mode only
+    model.eval()
+    with torch.no_grad():
+        output = model(images=images, target_lanes=None, training=False)
+        print(f"Inference forward pass successful")
+        print(f"Generated {len(output['pred_lanes'])} lane predictions")
+
+    # Model statistics
+    total_params = sum(p.numel() for p in model.parameters())
+    trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print(f"Total parameters: {total_params:,}")
+    print(f"Trainable parameters: {trainable_params:,}")
+
+    print("\nSUCCESS: LaneLM++ basic inference works!")
+
+except Exception as e:
+    print(f"Test failed: {e}")
+    import traceback
+    traceback.print_exc()

@@ -1,0 +1,1 @@
+2025-09-21 20:12:21 - test - ERROR - Model test failed: The shape of the 3D attn_mask is torch.Size([2, 82, 82]), but should be (16, 82, 82).

@@ -1,0 +1,14 @@
+{
+  "original_model": "simple_best_model.pth",
+  "torchscript_model": null,
+  "half_precision_model": "deployment_model_half.pth",
+  "quantized_model": null,
+  "creation_date": "C:\\Users\\alkin\\Documents\\projects\\lanedetection\\lanelmpp\\scripts",
+  "model_parameters": 8712872,
+  "input_size": [
+    3,
+    590,
+    1640
+  ],
+  "output_format": "Lane coordinates as list of (x, y) tuples"
+}

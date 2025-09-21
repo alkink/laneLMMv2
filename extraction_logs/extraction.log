@@ -1,0 +1,50 @@
+2025-09-21 20:15:22,486 - INFO - CULane Dataset Extraction for LaneLM++
+2025-09-21 20:15:22,486 - INFO - ==================================================
+2025-09-21 20:15:22,486 - INFO - Checking disk space...
+2025-09-21 20:15:22,487 - INFO -   Total space: 930.7 GB
+2025-09-21 20:15:22,487 - INFO -   Used space: 662.7 GB
+2025-09-21 20:15:22,487 - INFO -   Free space: 268.0 GB
+2025-09-21 20:15:22,487 - INFO - Starting extraction...
+2025-09-21 20:15:22,487 - INFO - Extracting ../CULane\list.tar.gz...
+2025-09-21 20:15:22,519 - INFO -   Progress: 10.0%
+2025-09-21 20:15:22,532 - INFO -   Progress: 24.7%
+2025-09-21 20:15:22,542 - INFO -   Progress: 45.9%
+2025-09-21 20:15:22,569 - INFO -   Progress: 100.0%
+2025-09-21 20:15:22,570 - INFO - Successfully extracted ../CULane\list.tar.gz
+2025-09-21 20:15:22,570 - INFO - Extracting ../CULane\driver_100_30frame.tar.gz...
+2025-09-21 20:15:43,274 - INFO -   Progress: 10.0%
+2025-09-21 20:15:49,345 - INFO -   Progress: 20.0%
+2025-09-21 20:15:55,815 - INFO -   Progress: 30.0%
+2025-09-21 20:16:01,765 - INFO -   Progress: 40.0%
+2025-09-21 20:16:07,733 - INFO -   Progress: 50.0%
+2025-09-21 20:16:13,666 - INFO -   Progress: 60.0%
+2025-09-21 20:16:19,462 - INFO -   Progress: 70.0%
+2025-09-21 20:16:25,539 - INFO -   Progress: 80.0%
+2025-09-21 20:16:31,698 - INFO -   Progress: 90.0%
+2025-09-21 20:16:38,023 - INFO -   Progress: 100.0%
+2025-09-21 20:16:38,023 - INFO - Successfully extracted ../CULane\driver_100_30frame.tar.gz
+2025-09-21 20:16:38,044 - INFO - Extracting ../CULane\driver_161_90frame.tar.gz...
+2025-09-21 20:17:00,750 - INFO -   Progress: 10.0%
+2025-09-21 20:17:07,013 - INFO -   Progress: 20.0%
+2025-09-21 20:17:12,911 - INFO -   Progress: 30.0%
+2025-09-21 20:17:18,832 - INFO -   Progress: 40.0%
+2025-09-21 20:17:45,126 - INFO - CULane Dataset Extraction for LaneLM++
+2025-09-21 20:17:45,126 - INFO - ==================================================
+2025-09-21 20:17:45,126 - INFO - Verifying dataset structure...
+2025-09-21 20:17:45,126 - INFO - Verifying dataset structure...
+2025-09-21 20:17:45,127 - WARNING - Missing or incorrect structure:
+2025-09-21 20:17:45,127 - WARNING -   - Directory: laneseg_label_w16
+2025-09-21 20:17:45,127 - INFO - ==================================================
+2025-09-21 20:17:45,141 - ERROR - Please check the error messages above and ensure all files are properly extracted
+2025-09-21 20:17:57,717 - INFO - CULane Dataset Extraction for LaneLM++
+2025-09-21 20:17:57,718 - INFO - ==================================================
+2025-09-21 20:17:57,718 - INFO - Checking disk space...
+2025-09-21 20:17:57,718 - INFO -   Total space: 930.7 GB
+2025-09-21 20:17:57,718 - INFO -   Used space: 670.1 GB
+2025-09-21 20:17:57,718 - INFO -   Free space: 260.5 GB
+2025-09-21 20:17:57,718 - INFO - Verifying dataset structure...
+2025-09-21 20:17:57,718 - INFO - Verifying dataset structure...
+2025-09-21 20:17:57,718 - WARNING - Missing or incorrect structure:
+2025-09-21 20:17:57,718 - WARNING -   - Directory: laneseg_label_w16
+2025-09-21 20:17:57,718 - INFO - ==================================================
+2025-09-21 20:17:57,728 - ERROR - Please check the error messages above and ensure all files are properly extracted

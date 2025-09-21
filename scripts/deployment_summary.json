@@ -1,0 +1,15 @@
+{
+  "timestamp": "C:\\Users\\alkin\\Documents\\projects\\lanedetection\\lanelmpp\\scripts",
+  "original_model": "simple_best_model.pth",
+  "deployment_directory": "deployment_package",
+  "models_created": {
+    "original": "simple_best_model.pth",
+    "half_precision": "deployment_model_half.pth"
+  },
+  "estimated_performance": {
+    "torchscript_inference_time_ms": "5-10ms (GPU)",
+    "half_precision_inference_time_ms": "3-7ms (GPU)",
+    "quantized_inference_time_ms": "15-25ms (CPU)",
+    "model_size_mb": "~35MB (original), ~17MB (half)"
+  }
+}

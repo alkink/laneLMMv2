@@ -1,0 +1,1 @@
+2025-09-21 20:41:58 - test - ERROR - Model test failed: Subtraction, the `-` operator, with a bool tensor is not supported. If you are trying to invert a mask, use the `~` or `logical_not()` operator instead.
